@@ -16,7 +16,6 @@ qt_add_qml_module(appQThread_tuto
     URI QThread_tuto
     QML_FILES
         Main.qml
-        SOURCES worker.cpp worker.h
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
