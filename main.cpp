@@ -2,12 +2,16 @@
 #include <QQmlApplicationEngine>
 #include <QThread>
 #include <QDebug>
+#include <QQmlContext>
+#include "backend.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
+    Backend backend;
+    engine.rootContext()->setContextProperty("backend",&backend);
     QObject::connect(
         &engine,
         &QQmlApplicationEngine::objectCreationFailed,

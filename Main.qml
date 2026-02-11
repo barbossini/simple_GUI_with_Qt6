@@ -14,7 +14,7 @@ Window {
             border.color: "black"
             border.width: 3
             TextEdit {
-                property string data: "Not connected"
+                property string data: backend.line
                 id: textEditArea
                 font.bold: true
                 text: data
