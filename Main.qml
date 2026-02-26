@@ -72,7 +72,7 @@ Window {
         Component {
             id: contactsHeader
             Rectangle {
-                id: highlightRect
+                id: headerRect
                 border.color: "red"
                 color: "red"
                 opacity: 0.15
@@ -84,7 +84,7 @@ Window {
         Component {
             id: contactsFooter
             Rectangle {
-                id: highlightRect
+                id: footerRect
                 border.color: "green"
                 color: "green"
                 opacity: 0.15
@@ -124,6 +124,7 @@ Window {
                 z: 2
             }
         }
+
         /***********************************************************/
         /*********************** ListView **************************/
         /***********************************************************/
