@@ -52,6 +52,8 @@ Window {
                 required property string lastName
                 required property string age
                 required property string phoneNumber
+                required property int index
+                property ItemView listView: ListView.view
 
                 height: 50
                 width: parent.width
@@ -64,6 +66,39 @@ Window {
                               delegateRect.firstName).arg(
                               delegateRect.lastName).arg(delegateRect.age).arg(
                               delegateRect.phoneNumber)
+                }
+                /** Interaction with QML ListModel / ListView **/
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+
+                    onReleased: {
+                        delegateRect.color = "white"
+                        delegateRect.listView.currentIndex = delegateRect.index
+                    }
+                    onPressed: {
+                        delegateRect.color = "gray"
+                    }
+                    onEntered: {
+
+                        delegateRect.color = "lightgray"
+                    }
+                    onExited: {
+
+                        delegateRect.color = "white"
+                    }
+                }
+                Keys.onDeletePressed: {
+                    delegateRect.listView.model.remove(
+                                delegateRect.listView.currentIndex)
+                }
+                Keys.onEnterPressed: {
+                    listView.model.insert(contactsView.currentIndex, {
+                                              "firstName": delegateRect.firstName,
+                                              "lastName": delegateRect.lastName,
+                                              "age": delegateRect.age,
+                                              "phoneNumber": delegateRect.phoneNumber
+                                          })
                 }
             }
         }
