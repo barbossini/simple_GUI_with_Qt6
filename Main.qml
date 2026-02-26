@@ -20,21 +20,21 @@ Window {
 
             ListElement {
                 firstName: "John"
-                lastName: "Doe"
+                lastName: "Doe "
                 age: 49
                 phoneNumber: "111-111-1111"
             }
 
             ListElement {
                 firstName: "Jane"
-                lastName: "Doe"
+                lastName: "Doe "
                 age: 48
                 phoneNumber: "222-222-2222"
             }
 
             ListElement {
                 firstName: "George"
-                lastName: "Doe"
+                lastName: "Doe "
                 age: 12
                 phoneNumber: "333-333-3333"
             }
@@ -68,14 +68,87 @@ Window {
             }
         }
 
+        /************************ Header ****************************/
+        Component {
+            id: contactsHeader
+            Rectangle {
+                id: highlightRect
+                border.color: "red"
+                color: "red"
+                opacity: 0.15
+                height: 10
+                width: parent.width
+            }
+        }
+        /************************ Footer ****************************/
+        Component {
+            id: contactsFooter
+            Rectangle {
+                id: highlightRect
+                border.color: "green"
+                color: "green"
+                opacity: 0.15
+                height: 20
+                width: parent.width
+            }
+        }
+        /************************ Section ***************************/
+        Component {
+            id: contactsSection
+            Rectangle {
+                id: sectionRect
+                required property string section
+
+                height: 30
+                width: parent.width
+                border.color: "black"
+                color: "lightblue"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: sectionRect.section + "Family"
+                    font.bold: true
+                    font.pointSize: 12
+                }
+            }
+        }
+
+        /********************** Hightlight **************************/
+        Component {
+            id: contactsHighlight
+            Rectangle {
+                id: highlightRect
+                border.color: "yellow"
+                color: "yellow"
+                opacity: 0.15
+                z: 2
+            }
+        }
         /***********************************************************/
         /*********************** ListView **************************/
         /***********************************************************/
         ListView {
             id: contactsView
+
             anchors.fill: parent
             model: contactsModel
+
             delegate: contactsDelegate
+            header: contactsHeader
+            footer: contactsFooter
+
+            orientation: ListView.Vertical
+
+            section.delegate: contactsSection
+            section.criteria: ViewSection.FullString
+            section.labelPositioning: ViewSection.InlineLabels
+            section.property: "lastName"
+
+            highlightFollowsCurrentItem: true
+            highlight: contactsHighlight
+            highlightMoveDuration: 1
+            highlightResizeDuration: 1
+            focus: true
         }
     }
 
