@@ -60,6 +60,8 @@ Window {
             implicitHeight: 50
             color: current ? "pink" : "lightgray"
             border.width: current ? 2 : 0
+
+            TableView.editDelegate: contactsEditDelegate
             Text {
                 id: delegateText
                 text: delegateRect.display
@@ -125,6 +127,26 @@ Window {
         clip: true
     }
 
+    Component {
+        id: contactsEditDelegate
+        TextField {
+            id: degelateTextField
+            required property int column
+            required property int row
+            required property string display
+            anchors.fill: parent
+            text: display
+
+            horizontalAlignment: TextInput.AlignHCenter
+            verticalAlignment: TextInput.AlignVCenter
+
+            TableView.onCommit: {
+                let index = TableView.view.index(row, column)
+                contactsModel.setData(index, "display", text)
+            }
+        }
+    }
+
     ScrollView {
         id: scrollView
         anchors {
@@ -144,9 +166,21 @@ Window {
             resizableRows: true
             model: contactsModel
             delegate: contactsDelegate
+            editTriggers: TableView.DoubleTapped
 
             selectionModel: ItemSelectionModel {
                 model: contactsView.model
+            }
+
+            Keys.onLeftPressed: {
+                if (contactsView.currentRow >= 0) {
+                    contactsView.model.insertRow(contactsView.currentRow, {
+                                                     "firstName": "Greg",
+                                                     "lastName": "Doe",
+                                                     "age": "30",
+                                                     "phoneNumber": "123-456-7890"
+                                                 })
+                }
             }
         }
     }
