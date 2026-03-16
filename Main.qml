@@ -6,106 +6,150 @@ Window {
     height: 480
     visible: true
     title: qsTr("Hello World")
-    Row {
+    Column {
 
         anchors.fill: parent
         spacing: 10
-        Button {
-            id: button
-            text: "Press me (Button)"
-            height: 50
-            width: 100
-            onClicked: {
-                console.log("Button clicked")
-                button.text = "Pressed"
-            }
+
+        Slider {
+            id: slider
+            anchors.horizontalCenter: parent.horizontalCenter
+            from: 0
+            to: 100
+            stepSize: 1
         }
-        DelayButton {
-            id: delayButton
-            text: "Press me (Delay Button)"
-            height: 50
-            width: 100
-            delay: 1000
-            onActivated: {
-                console.log("DelayButton activated")
-                delayButton.text = "Pressed"
-            }
+        Text {
+            id: sliderLabel
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "Slider value : " + slider.value
         }
-        Switch {
-            id: switchControl
-            // anchors.horizontalCenter: parent.horizontalCenter
-            text: "Switch"
-            onCheckedChanged: {
-                console.log("Switch state changed to " + checked)
-            }
+        RangeSlider {
+            id: rangeSlider
+            anchors.horizontalCenter: parent.horizontalCenter
+            from: 0
+            to: 1000
+            stepSize: 1
+            first.value: 1
+            second.value: 999
+            snapMode: Slider.SnapAlways
         }
-        Column {
+        Text {
+            id: rangeSliderLabel
+            anchors.horizontalCenter: parent.horizontalCenter
+            text: "Left Value : " + parseInt(
+                      rangeSlider.first.value) + " | Right Value : " + parseInt(
+                      rangeSlider.second.value)
+        }
+
+        Dial {
+            id: dial
+            anchors.horizontalCenter: parent.horizontalCenter
+            from: 0
+            to: 100
+            stepSize: 1
+            value: slider.focus ? slider.value : spinBox.focus ? spinBox.value * 20 : 0
             Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: "Check Boxes"
+                anchors.centerIn: parent
+                text: dial.value
+                font.pointSize: 20
             }
-            Row {
-                CheckBox {
-                    id: checkBox1
-                    onCheckStateChanged: {
-                        console.log("checkbox 1 state changed to : " + checkState)
-                    }
-                }
+        }
+        SpinBox {
+            id: spinBox
+            anchors.horizontalCenter: parent.horizontalCenter
+            from: 0
+            to: 5
+            editable: true
 
-                CheckBox {
-                    id: checkBox2
-                    onCheckStateChanged: {
-                        console.log("checkbox 2 state changed to : " + checkState)
-                    }
-                }
+            // focus: (value >= 0)
+        }
 
-                CheckBox {
-                    id: checkBox3
-                    tristate: true
-                    onCheckStateChanged: {
-                        console.log("checkbox 3 state changed to : " + checkState)
-                    }
+        Tumbler {
+            id: tumbler
+            wrap: true
+            height: 100
+            anchors.horizontalCenter: parent.horizontalCenter
+            model: ListModel {
+                ListElement {
+                    key: "First"
+                }
+                ListElement {
+                    key: "Second"
+                }
+                ListElement {
+                    key: "Third"
+                }
+                ListElement {
+                    key: "Forth"
+                }
+                ListElement {
+                    key: "Fifth"
+                }
+                ListElement {
+                    key: "Sixth"
+                }
+            }
+
+            delegate: Rectangle {
+                required property string key
+                required property int index
+
+                anchors.horizontalCenter: parent.horizontalCenter
+                color: "lightgray"
+                opacity: 1.0 - Math.abs(
+                             Tumbler.displacement) / (Tumbler.tumbler.visibleItemCount / 2)
+                Text {
+                    anchors.centerIn: parent
+                    text: key
                 }
             }
         }
-        Column {
-            id: radioButtonColumn
-            Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: "Radio buttons"
-            }
-            Row {
-                RadioButton {
-                    id: radioButton1
-                    onCheckedChanged: {
-                        console.log("radio button 1 state changed to : " + checked)
-                    }
 
-                    Text {
-                        text: "1"
-                    }
+        ComboBox {
+            id: comboBox
+            width: 150
+            editable: true
+            anchors.horizontalCenter: parent.horizontalCenter
+            model: ListModel {
+                ListElement {
+                    key: "First"
                 }
-                RadioButton {
-                    id: radioButton2
-                    visible: radioButton3.checked | !radioButton1.checked ? true : false
-                    onCheckedChanged: {
-                        console.log("radio button 2 state changed to : " + checked)
-                    }
-                    Text {
-                        text: "2"
-                    }
+                ListElement {
+                    key: "Second"
                 }
-                RadioButton {
-                    id: radioButton3
-                    checked: true
-                    onCheckedChanged: {
-                        console.log("radio button 3 state changed to : " + checked)
-                    }
-                    Text {
-                        text: "3"
-                    }
+                ListElement {
+                    key: "Third"
+                }
+                ListElement {
+                    key: "Forth"
+                }
+                ListElement {
+                    key: "Fifth"
+                }
+                ListElement {
+                    key: "Sixth"
                 }
             }
+            onAccepted: {
+                if (find(editText === -1))
+                    model.set(currentIndex, {
+                                  "key": editText
+                              })
+            }
+        }
+
+        TextField {
+            id: textField
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 200
+            placeholderText: "This is a TextField"
+        }
+        TextArea {
+            id: textArea
+            anchors.horizontalCenter: parent.horizontalCenter
+            width: 300
+            height: 200
+            placeholderText: "This is a TextArea"
         }
     }
 }
