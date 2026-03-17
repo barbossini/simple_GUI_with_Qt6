@@ -36,6 +36,41 @@ Window {
                 text: "PageIndicator"
                 anchors.horizontalCenter: parent.horizontalCenter
             }
+            Row {
+                anchors.horizontalCenter: parent.horizontalCenter
+                Button {
+                    width: 100
+                    height: 20
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    onPressed: {
+                        if (pageIndicator.currentIndex !== 0
+                                && pageIndicator.currentIndex >= 0) {
+                            pageIndicator.currentIndex--
+                        }
+                    }
+                    Text {
+                        text: "Left Page"
+                        anchors.centerIn: parent
+                    }
+                }
+                Button {
+                    width: 100
+                    height: 20
+                    anchors.left: parent.left
+                    anchors.bottom: parent.bottom
+                    onPressed: {
+                        if (pageIndicator.currentIndex !== pageIndicator.count - 1
+                                && pageIndicator.currentIndex <= pageIndicator.count - 1) {
+                            pageIndicator.currentIndex++
+                        }
+                    }
+                    Text {
+                        text: "Right Page"
+                        anchors.centerIn: parent
+                    }
+                }
+            }
         }
         Column {
             spacing: 3
@@ -57,7 +92,7 @@ Window {
                     if (progressBar.value < 100) {
                         progressBar.value += 1
                     } else {
-                        progressBar.value = 0
+                        busyIndicator.running = false
                     }
                 }
             }
@@ -106,6 +141,24 @@ Window {
             }
         }
     }
+    Column {
+        anchors.right: parent.right
+        Button {
+            id: resetButton
+            width: 100
+            height: 35
+            Text {
+                text: "Reset"
+                anchors.centerIn: parent
+            }
+
+            onPressed: {
+                progressBar.value = 0
+                busyIndicator.running = true
+            }
+        }
+    }
+
     ListModel {
         id: model
         ListElement {
