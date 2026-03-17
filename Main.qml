@@ -7,149 +7,133 @@ Window {
     visible: true
     title: qsTr("Hello World")
     Column {
-
-        anchors.fill: parent
-        spacing: 10
-
-        Slider {
-            id: slider
+        anchors.centerIn: parent
+        spacing: 25
+        Column {
+            spacing: 3
             anchors.horizontalCenter: parent.horizontalCenter
-            from: 0
-            to: 100
-            stepSize: 1
-        }
-        Text {
-            id: sliderLabel
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: "Slider value : " + slider.value
-        }
-        RangeSlider {
-            id: rangeSlider
-            anchors.horizontalCenter: parent.horizontalCenter
-            from: 0
-            to: 1000
-            stepSize: 1
-            first.value: 1
-            second.value: 999
-            snapMode: Slider.SnapAlways
-        }
-        Text {
-            id: rangeSliderLabel
-            anchors.horizontalCenter: parent.horizontalCenter
-            text: "Left Value : " + parseInt(
-                      rangeSlider.first.value) + " | Right Value : " + parseInt(
-                      rangeSlider.second.value)
-        }
-
-        Dial {
-            id: dial
-            anchors.horizontalCenter: parent.horizontalCenter
-            from: 0
-            to: 100
-            stepSize: 1
-            value: slider.focus ? slider.value : spinBox.focus ? spinBox.value * 20 : 0
-            Text {
-                anchors.centerIn: parent
-                text: dial.value
-                font.pointSize: 20
-            }
-        }
-        SpinBox {
-            id: spinBox
-            anchors.horizontalCenter: parent.horizontalCenter
-            from: 0
-            to: 5
-            editable: true
-
-            // focus: (value >= 0)
-        }
-
-        Tumbler {
-            id: tumbler
-            wrap: true
-            height: 100
-            anchors.horizontalCenter: parent.horizontalCenter
-            model: ListModel {
-                ListElement {
-                    key: "First"
-                }
-                ListElement {
-                    key: "Second"
-                }
-                ListElement {
-                    key: "Third"
-                }
-                ListElement {
-                    key: "Forth"
-                }
-                ListElement {
-                    key: "Fifth"
-                }
-                ListElement {
-                    key: "Sixth"
-                }
-            }
-
-            delegate: Rectangle {
-                required property string key
-                required property int index
-
+            BusyIndicator {
+                id: busyIndicator
                 anchors.horizontalCenter: parent.horizontalCenter
-                color: "lightgray"
-                opacity: 1.0 - Math.abs(
-                             Tumbler.displacement) / (Tumbler.tumbler.visibleItemCount / 2)
+                running: true
+            }
+            Text {
+                text: "BusyIndicator"
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+        }
+        Column {
+            spacing: 3
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            PageIndicator {
+                id: pageIndicator
+                anchors.horizontalCenter: parent.horizontalCenter
+                count: 10
+                interactive: true
+            }
+            Text {
+                text: "PageIndicator"
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+        }
+        Column {
+            spacing: 3
+            anchors.horizontalCenter: parent.horizontalCenter
+            ProgressBar {
+                id: progressBar
+
+                property int currentValue: 0
+                from: 0
+                to: 100
+                value: 0
+            }
+            Timer {
+                id: timer
+                interval: 50
+                repeat: true
+                running: true
+                onTriggered: {
+                    if (progressBar.value < 100) {
+                        progressBar.value += 1
+                    } else {
+                        progressBar.value = 0
+                    }
+                }
+            }
+            Text {
+                text: "ProgressBar"
+                anchors.horizontalCenter: parent.horizontalCenter
+            }
+        }
+        Row {
+            spacing: 15
+            anchors.horizontalCenter: parent.horizontalCenter
+            Column {
+
                 Text {
-                    anchors.centerIn: parent
-                    text: key
+                    text: "ScrollIndicator"
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
-            }
-        }
+                ListView {
+                    height: 100
+                    width: 110
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    ScrollIndicator.vertical: ScrollIndicator {}
 
-        ComboBox {
-            id: comboBox
-            width: 150
-            editable: true
-            anchors.horizontalCenter: parent.horizontalCenter
-            model: ListModel {
-                ListElement {
-                    key: "First"
-                }
-                ListElement {
-                    key: "Second"
-                }
-                ListElement {
-                    key: "Third"
-                }
-                ListElement {
-                    key: "Forth"
-                }
-                ListElement {
-                    key: "Fifth"
-                }
-                ListElement {
-                    key: "Sixth"
-                }
-            }
-            onAccepted: {
-                if (find(editText === -1))
-                    model.set(currentIndex, {
-                                  "key": editText
-                              })
-            }
-        }
+                    delegate: Text {
+                        text: "Item number " + index
+                    }
 
-        TextField {
-            id: textField
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 200
-            placeholderText: "This is a TextField"
+                    model: model
+                }
+            }
+            Column {
+                Text {
+                    text: "ScrollBar"
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+                ListView {
+                    height: 100
+                    width: 110
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    ScrollBar.vertical: ScrollBar {}
+                    delegate: Text {
+                        text: "Item number " + index
+                    }
+                    model: model
+                }
+            }
         }
-        TextArea {
-            id: textArea
-            anchors.horizontalCenter: parent.horizontalCenter
-            width: 300
-            height: 200
-            placeholderText: "This is a TextArea"
+    }
+    ListModel {
+        id: model
+        ListElement {
+            number: 1
+        }
+        ListElement {
+            number: 2
+        }
+        ListElement {
+            number: 3
+        }
+        ListElement {
+            number: 4
+        }
+        ListElement {
+            number: 5
+        }
+        ListElement {
+            number: 6
+        }
+        ListElement {
+            number: 7
+        }
+        ListElement {
+            number: 8
+        }
+        ListElement {
+            number: 9
         }
     }
 }
