@@ -54,7 +54,6 @@ ApplicationWindow {
     /*** Dialog ***/
     CustomStartupDialog {
         id: dialog
-
     }
 
     /*** InputControls ***/
@@ -65,10 +64,10 @@ ApplicationWindow {
         id: stackView
 
         anchors.fill: parent
-        initialItem: stackItem
+        initialItem: welcomeComponent
     }
     Component {
-        id: stackItem
+        id: welcomeComponent
         Item {
             id: welcomeItem
             anchors.centerIn: parent
