@@ -8,9 +8,11 @@ Dialog {
     closePolicy: Dialog.NoAutoClose
     anchors.centerIn: window.contentItem
     standardButtons: Dialog.Ok
-
+    property string dialogText: "Unknown"
     onAccepted: {
         menuEnabled = !menuEnabled
+        infoDialog.dialogText = textFieldDialog.text
+        console.log("Name : " + textFieldDialog.text)
         infoDialog.close()
     }
 
@@ -31,8 +33,9 @@ Dialog {
             id: textFieldDialog
             anchors.horizontalCenter: parent.horizontalCenter
             placeholderText: "Enter you name here.."
-            onTextChanged: {
-                console.log("Name : " + textFieldDialog.text)
+            focus: true
+            onAccepted: {
+                infoDialog.accept()
             }
         }
     }

@@ -54,9 +54,31 @@ ApplicationWindow {
     /*** Dialog ***/
     CustomStartupDialog {
         id: dialog
+
     }
 
     /*** InputControls ***/
+
+    /*** StackView ***/
+    /* goal : to navigate between all the views */
+    StackView {
+        id: stackView
+
+        anchors.fill: parent
+        initialItem: stackItem
+    }
+    Component {
+        id: stackItem
+        Item {
+            id: welcomeItem
+            anchors.centerIn: parent
+            Text {
+                id: welcomeText
+                text: "Welcome " + dialog.dialogText
+                anchors.centerIn: parent
+            }
+        }
+    }
 
     /******************************/
 }
