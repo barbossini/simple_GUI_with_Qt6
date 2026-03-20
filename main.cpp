@@ -6,7 +6,7 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-
+    int a = 0;
     QQmlApplicationEngine engine;
     QObject::connect(
         &engine,
