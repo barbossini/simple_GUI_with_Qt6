@@ -90,6 +90,9 @@ ApplicationWindow {
                 ComboBox {
                     id: colorComboBox
                     width: 150
+                    // to simplify the access to the model
+                    textRole: "Key"
+                    valueRole: "Key"
                     anchors.horizontalCenter: parent.horizontalCenter
 
                     model: ListModel {
