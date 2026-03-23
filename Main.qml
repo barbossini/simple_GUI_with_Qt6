@@ -70,7 +70,8 @@ ApplicationWindow {
         id: welcomeComponent
         Item {
             id: welcomeItem
-            anchors.centerIn: parent
+            width: parent.width
+            height: parent.height
             Text {
                 id: welcomeText
                 text: "Welcome " + dialog.dialogText
@@ -108,10 +109,12 @@ ApplicationWindow {
                 }
 
                 Dial {
+                    id: opacityDial
                     anchors.horizontalCenter: parent.horizontalCenter
-                    from: 0
+                    from: 0.1
                     to: 1
-                    stepSize: 1
+                    stepSize: 0.01
+                    value: 0.8
                     hoverEnabled: true
                     ToolTip.delay: 1000
                     ToolTip.timeout: 4000
@@ -121,6 +124,9 @@ ApplicationWindow {
                 Slider {
 
                     id: radiusSlider
+                    from: 0
+                    to: 100
+                    value: 0
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 SpinBox {
@@ -144,13 +150,20 @@ ApplicationWindow {
 
                 SplitView.minimumWidth: 300
                 SplitView.fillHeight: true
-                Rectangle {
-                    id: rect
-                    color: colorComboBox.currentValue
-                    width: widthSpinBox.value
-                    height: heightSpinBox.value
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    anchors.verticalCenter: parent.verticalCenter
+                Item {
+                    width: parent.width
+                    height: parent.width
+
+                    Rectangle {
+                        id: rect
+                        color: colorComboBox.currentValue
+                        width: widthSpinBox.value
+                        height: heightSpinBox.value
+                        radius: radiusSlider.value
+                        opacity: opacityDial.value
+                        // anchors can be used thanks to the Item containing my rectangle
+                        anchors.centerIn: parent
+                    }
                 }
             }
         }
