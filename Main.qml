@@ -78,6 +78,83 @@ ApplicationWindow {
             }
         }
     }
+    /*** InputControls ***/
+    Component {
+        id: inputControlsComponent
+        SplitView {
+
+            Column {
+                SplitView.minimumWidth: 300
+                SplitView.fillHeight: true
+                ComboBox {
+                    id: colorComboBox
+                    width: 150
+                    anchors.horizontalCenter: parent.horizontalCenter
+
+                    model: ListModel {
+                        ListElement {
+                            Key: "Red"
+                        }
+                        ListElement {
+                            Key: "Green"
+                        }
+                        ListElement {
+                            Key: "Blue"
+                        }
+                        ListElement {
+                            Key: "Others"
+                        }
+                    }
+                }
+
+                Dial {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    from: 0
+                    to: 1
+                    stepSize: 1
+                    hoverEnabled: true
+                    ToolTip.delay: 1000
+                    ToolTip.timeout: 4000
+                    ToolTip.visible: hovered
+                    ToolTip.text: qsTr("Use this dual to change the shade of the rectangle")
+                }
+                Slider {
+
+                    id: radiusSlider
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+                SpinBox {
+                    id: widthSpinBox
+                    from: 100
+                    to: 800
+                    stepSize: 100
+                    value: 100
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+                SpinBox {
+                    id: heightSpinBox
+                    from: 100
+                    to: 800
+                    stepSize: 100
+                    value: 100
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+            }
+            Column {
+
+                SplitView.minimumWidth: 300
+                SplitView.fillHeight: true
+                Rectangle {
+                    id: rect
+                    color: colorComboBox.currentValue
+                    width: widthSpinBox.value
+                    height: heightSpinBox.value
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.verticalCenter: parent.verticalCenter
+                }
+            }
+        }
+    }
 
     /******************************/
 }

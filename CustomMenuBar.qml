@@ -3,6 +3,7 @@ import QtQuick.Controls.Basic
 
 Item {
     required property bool isEnabled
+    property int currentIndex: 0
     MenuBar {
         id: windowMenuBar
 
@@ -18,6 +19,9 @@ Item {
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("Open the InputControl panel")
                 onTriggered: {
+                    currentIndex = 1
+                    stackView.pop()
+                    stackView.push(inputControlsComponent)
                     console.log("InputControls' menu button clicked!")
                 }
             }
@@ -29,6 +33,7 @@ Item {
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("Open the feedback panel")
                 onTriggered: {
+                    currentIndex = 2
                     console.log("Feedback's menu button clicked!")
                 }
             }
@@ -40,6 +45,7 @@ Item {
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("Open the Qt Logos panel")
                 onTriggered: {
+                    currentIndex = 3
                     console.log("Qt Logos' menu button clicked!")
                 }
             }
@@ -53,6 +59,7 @@ Item {
                 ToolTip.text: qsTr("Re-open the initial panel")
 
                 onTriggered: {
+                    currentIndex = 4
                     console.log("Re-Enter Name's menu button clicked!")
                     menuEnabled = !menuEnabled
                     dialog.open()
@@ -66,6 +73,7 @@ Item {
                 ToolTip.visible: hovered
                 ToolTip.text: qsTr("Open title view panel")
                 onTriggered: {
+                    currentIndex = 5
                     console.log("Title view's menu button clicked!")
                 }
             }
