@@ -16,7 +16,17 @@ qt_add_qml_module(appQThread_tuto
     URI QThread_tuto
     QML_FILES
         Main.qml
+        MyButton.qml
+        my_button_impl.js
+    RESOURCES
+        Qt_Logo.png
+    SOURCES
+        backend.h
+        backend.cpp
+
 )
+
+
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
