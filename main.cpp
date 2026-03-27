@@ -2,10 +2,14 @@
 #include <QQmlApplicationEngine>
 #include <QThread>
 #include <QDebug>
+#include <QQuickStyle>
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+
+    // QQuickStyle::setStyle("Universal");
+    // qputenv("QT_QUICK_CONTROLS_STYLE","Fusion");
 
     QQmlApplicationEngine engine;
     QObject::connect(
