@@ -12,18 +12,18 @@ qt_add_executable(appQThread_tuto
     main.cpp
 )
 
-qt_add_qml_module(appQThread_tuto
-    URI QThread_tuto
+add_subdirectory(modules/MyModule)
+
+qt_add_qml_module(app${PROJECT_NAME}
+    URI ${PROJECT_NAME}
     QML_FILES
         Main.qml
-        MyButton.qml
-        my_button_impl.js
-    RESOURCES
-        Qt_Logo.png
-    SOURCES
-        backend.h
-        backend.cpp
+)
 
+target_link_libraries(app${PROJECT_NAME}
+    PRIVATE
+        Qt6::Quick
+        MyModulelibplugin
 )
 
 
@@ -31,7 +31,7 @@ qt_add_qml_module(appQThread_tuto
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
-set_target_properties(appQThread_tuto PROPERTIES
+set_target_properties(app${PROJECT_NAME} PROPERTIES
 #    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appQThread_tuto
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
@@ -39,12 +39,9 @@ set_target_properties(appQThread_tuto PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
-target_link_libraries(appQThread_tuto
-    PRIVATE Qt6::Quick
-)
 
 include(GNUInstallDirs)
-install(TARGETS appQThread_tuto
+install(TARGETS app${PROJECT_NAME}
     BUNDLE DESTINATION .
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
