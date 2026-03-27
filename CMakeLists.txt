@@ -42,10 +42,18 @@ set_target_properties(app${PROJECT_NAME} PROPERTIES
     WIN32_EXECUTABLE TRUE
 )
 
+# link dynamique
 target_link_libraries(app${PROJECT_NAME}
     PRIVATE
         Qt6::Quick
-        MyModulelibplugin #If module is built statically
+        #  Necessite d integrer ces fichiers avec le .exe
+        # build/
+        #  --- app.exe
+        #  --- MyModule/
+        #      --- qmldir
+        #      --- MyModule.qmltypes
+        #      --- MyModulelibplugin.dll
+        #
 )
 
 include(GNUInstallDirs)

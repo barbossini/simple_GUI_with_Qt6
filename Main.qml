@@ -3,6 +3,10 @@
 import QtQuick
 import MyModule
 
+// plugin dynamique
+// Dynamique cote QML :
+// plugins charges par QQmlEngine
+// via qmldir + chemins d import
 Window {
   visible: true
 

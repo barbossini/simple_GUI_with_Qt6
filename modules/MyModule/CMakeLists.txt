@@ -3,8 +3,8 @@ project(MyModule VERSION 0.1 LANGUAGES CXX)
 set_source_files_properties(resources/images/Qt_Logo.png
                             PROPERTIES QT_RESOURCE_ALIAS Qt_Logo.png)
 
+#plugin dynamique (par defaut)
 qt_add_qml_module(${PROJECT_NAME}lib
-    STATIC
     URI MyModule
     QML_FILES
         MyButton.qml
