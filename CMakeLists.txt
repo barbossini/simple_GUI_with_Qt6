@@ -12,11 +12,16 @@ qt_add_executable(appQThread_tuto
     main.cpp
 )
 
+add_subdirectory(myStyle)
+
 qt_add_qml_module(appQThread_tuto
     URI QThread_tuto
     QML_FILES
         Main.qml
+        MyButton.qml
+        controls/Button.qml
 )
+
 
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.

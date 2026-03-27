@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
 import QtQuick
 import QtQuick.Controls
+import "controls" as MyControls
+import MyStyle
 
 //Change QtQuick.Controls compile-time style selection here
 ApplicationWindow {
@@ -152,7 +154,7 @@ ApplicationWindow {
 
           Button {
             id: button2
-            text: qsTr("Button")
+            text: qsTr("Palette Object")
             palette: myPalette
             onClicked: {
               enabled = false
@@ -160,19 +162,35 @@ ApplicationWindow {
           }
 
           Button {
-            text: qsTr("Button")
+            id: button3
+            text: qsTr("Style In-Place")
+            onPressed: () => {
+                         backgroundRect.color = "lightblue"
+                       }
+            onReleased: () => {
+                          backgroundRect.color = "magenta"
+                        }
+            background: Rectangle {
+              id: backgroundRect
+              implicitWidth: 80
+              implicitHeight: 30
+              radius: 4
+              color: "magenta"
+              border.color: "darkmagenta"
+              border.width: 1
+            }
+          }
+
+          MyButton {
+            text: qsTr("Custom Component")
+          }
+
+          MyControls.Button {
+            text: qsTr("Custom Namespace")
           }
 
           Button {
-            text: qsTr("Button")
-          }
-
-          Button {
-            text: qsTr("Button")
-          }
-
-          Button {
-            text: qsTr("Button")
+            text: qsTr("Custom Style")
           }
         }
       }
