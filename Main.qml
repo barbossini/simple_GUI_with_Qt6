@@ -1,66 +1,173 @@
+// Copyright (C) 2026 Qt Group.
+// SPDX-License-Identifier: LicenseRef-Qt-Commercial OR GPL-3.0-only
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls.Fusion
+import QtQuick.Controls.Basic
 import QThread_tuto
 
-ApplicationWindow {
+
+/*
+Controls
+    Arrow keys: move the current element up and down
+    Escape: de-selects the current element
+    Delete: deletes the current element
+    Tab: inserts a copy of the current element
+    Space: sets the current element to "Greg Doe"
+    1: opens popup to insert a new entry
+    2: deletes entire model
+ */
+Window {
+    id: window
+
     width: 640
     height: 480
     visible: true
+    title: qsTr("Contacts ModelView")
 
     ContactsListModel {
         id: contactsModel
     }
 
-    header: Rectangle {
-        color: "gray"
-        width: parent.width
-        height: 40
-    }
-
-    background: Rectangle {
-        color: "black"
-        width: parent.width
-        height: parent.width
-    }
-
-    footer: Rectangle {
-        color: "lightgray"
-        width: parent.width
-        height: 30
-    }
-
     ListView {
         id: contactsView
+
         anchors.fill: parent
-        model: contactsModel
+
         delegate: contactsDelegate
+        model: contactsModel
+        header: contactsHeader
+        footer: contactsFooter
+
+        orientation: ListView.Vertical
+
+        section.delegate: contactsSection
+        section.criteria: ViewSection.FullString
+        section.labelPositioning: ViewSection.InlineLabels
+        section.property: "lastName"
+
+        highlightFollowsCurrentItem: true
+        highlight: contactsHighlight
+        highlightMoveDuration: 1
+        highlightResizeDuration: 1
+        focus: true
     }
 
     Component {
         id: contactsDelegate
+
         Rectangle {
-            id: rectDelegate
+            id: delegateRect
+
             required property string firstName
             required property string lastName
             required property int age
             required property string phoneNumber
+            required property int index
+            property ItemView listView: ListView.view
 
-            color: "white"
-            border.color: "lightblue"
             height: 50
-            implicitWidth: parent.width
+            width: parent ? parent.width : 0
+            border.color: "black"
 
             Text {
-                anchors.horizontalCenter: parent.horizontalCenter
-                text: "Name : %1 %2 ; Age : %3 ; \nPhoneNumber : %4".arg(
-                          rectDelegate.firstName).arg(
-                          rectDelegate.lastName).arg(rectDelegate.age).arg(
-                          rectDelegate.phoneNumber)
+                anchors.left: parent.left
+                anchors.leftMargin: 5
+                text: qsTr("Name: %1 %2 \nAge: %3 \nPhone: %4".arg(
+                               delegateRect.firstName).arg(
+                               delegateRect.lastName).arg(delegateRect.age).arg(
+                               delegateRect.phoneNumber))
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                hoverEnabled: true
+
+                onReleased: {
+                    delegateRect.listView.currentIndex = delegateRect.index
+                    delegateRect.color = "white"
+                }
+
+                onPressed: {
+                    delegateRect.color = "gray"
+                }
+
+                onEntered: {
+                    delegateRect.color = "lightgray"
+                }
+
+                onExited: {
+                    delegateRect.color = "white"
+                }
             }
         }
     }
 
-    title: qsTr("C++ Models with QML Views")
+    Component {
+        id: contactsHeader
+
+        Rectangle {
+            id: headerRect
+
+            height: 35
+            width: parent.width
+            border.color: "black"
+            color: "mistyrose"
+            z: contactsView.z + 2
+
+            Text {
+                anchors.centerIn: parent
+                text: qsTr("Contacts List")
+                font.pointSize: 18
+            }
+        }
+    }
+
+    Component {
+        id: contactsFooter
+
+        Rectangle {
+            id: footerRect
+
+            height: 20
+            width: parent.width
+            border.color: "black"
+            color: "mistyrose"
+        }
+    }
+
+    Component {
+        id: contactsHighlight
+
+        Rectangle {
+            id: highlightRect
+
+            border.color: "black"
+            color: "yellow"
+            opacity: 0.15
+            z: contactsView.z + 2
+        }
+    }
+
+    Component {
+        id: contactsSection
+
+        Rectangle {
+            id: sectionRect
+
+            required property string section
+
+            height: 30
+            width: parent.width
+            border.color: "black"
+            color: "lightblue"
+
+            Text {
+                anchors.centerIn: parent
+                text: qsTr(sectionRect.section + " Family")
+                font.bold: true
+                font.pointSize: 12
+            }
+        }
+    }
 }
