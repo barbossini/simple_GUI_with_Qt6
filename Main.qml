@@ -51,6 +51,17 @@ Window {
         highlightMoveDuration: 1
         highlightResizeDuration: 1
         focus: true
+
+        Keys.onSpacePressed: {
+            if (contactsView.currentIndex < 0) {
+                console.log("Must select an element to modify an entry")
+            } else {
+                let index = contactsView.model.index(contactsView.currentIndex,
+                                                     0)
+                contactsView.model.setData(index,
+                                           "Greg, Doe, 100, 123-456-7890")
+            }
+        }
     }
 
     Component {

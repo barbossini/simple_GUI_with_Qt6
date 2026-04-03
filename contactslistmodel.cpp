@@ -53,3 +53,24 @@ QHash<int, QByteArray> ContactsListModel::roleNames() const
     };
     return mapping;
 }
+
+Qt::ItemFlags ContactsListModel::flags(const QModelIndex &index) const
+{
+    return QAbstractListModel::flags(index) | Qt::ItemIsEditable;
+}
+
+bool ContactsListModel::setData(const QModelIndex &index, const QVariant &value, int role)
+{
+    if(role != Qt::EditRole || value.toString().isEmpty())
+        return false;
+    const int row = index.row();
+
+    QStringList contact = value.toString().split(",");
+    firstNames[row] = contact[0];
+    lastNames[row] = contact[1];
+    ages[row] = contact[2].toInt();
+    phoneNumbers[row] = contact[3];
+
+    emit dataChanged(index,index);
+    return true;
+}

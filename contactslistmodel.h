@@ -27,11 +27,13 @@ private :
     QList<int> ages;
     QStringList phoneNumbers;
 
-    // QAbstractItemModel interface
 public:
     int rowCount(const QModelIndex &parent) const;
     QVariant data(const QModelIndex &index, int role) const;
     QHash<int, QByteArray> roleNames() const;
+    Qt::ItemFlags flags(const QModelIndex &index) const;
+    Q_INVOKABLE bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole);
+
 };
 
 #endif // CONTACTSLISTMODEL_H
