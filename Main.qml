@@ -16,6 +16,7 @@ Controls
     Space: sets the current element to "Greg Doe"
     1: opens popup to insert a new entry
     2: deletes entire model
+    3 : insert row
  */
 Window {
     id: window
@@ -60,6 +61,57 @@ Window {
                                                      0)
                 contactsView.model.setData(index,
                                            "Greg, Doe, 100, 123-456-7890")
+            }
+        }
+        Keys.onDigit0Pressed: {
+            if (contactsView.currentIndex < 0) {
+                console.log("Must select an element to modify an entry")
+            } else {
+                let index = contactsView.model.index(contactsView.currentIndex,
+                                                     0)
+                contactsView.model.insertRows(contactsView.currentIndex, 1,
+                                              index.parent)
+            }
+        }
+
+        Keys.onDeletePressed: {
+            if (contactsView.currentIndex < 0) {
+                console.log("Must select an element to modify an entry")
+            } else {
+                let index = contactsView.model.index(contactsView.currentIndex,
+                                                     0)
+                contactsView.model.removeRows(contactsView.currentIndex, 1,
+                                              index.parent)
+            }
+        }
+        Keys.onUpPressed: {
+            if (contactsView.currentIndex <= 0) {
+                console.log("Out of range")
+            } else {
+                let sourceIndex = contactsView.model.index(
+                    contactsView.currentIndex, 0)
+                let destinationIndex = contactsView.model.index(
+                    contactsView.currentIndex - 1, 0)
+                contactsView.model.moveRows(sourceIndex.parent,
+                                            contactsView.currentIndex, 1,
+                                            destinationIndex.parent,
+                                            contactsView.currentIndex - 1)
+            }
+        }
+
+        Keys.onDownPressed: {
+            if (contactsView.currentIndex >= contactsView.model.rowCount(
+                    ) - 1) {
+                console.log("Out of range")
+            } else {
+                let sourceIndex = contactsView.model.index(
+                    contactsView.currentIndex, 0)
+                let destinationIndex = contactsView.model.index(
+                    contactsView.currentIndex + 1, 0)
+                contactsView.model.moveRows(sourceIndex.parent,
+                                            contactsView.currentIndex, 1,
+                                            destinationIndex.parent,
+                                            contactsView.currentIndex + 1)
             }
         }
     }

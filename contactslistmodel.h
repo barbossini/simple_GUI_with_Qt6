@@ -33,7 +33,9 @@ public:
     QHash<int, QByteArray> roleNames() const;
     Qt::ItemFlags flags(const QModelIndex &index) const;
     Q_INVOKABLE bool setData(const QModelIndex &index, const QVariant &value, int role = Qt::EditRole);
-
+    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex &parent);
+    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex &parent);
+    Q_INVOKABLE bool moveRows(const QModelIndex &sourceParent, int sourceRow, int count, const QModelIndex &destinationParent, int destinationChild);
 };
 
 #endif // CONTACTSLISTMODEL_H
