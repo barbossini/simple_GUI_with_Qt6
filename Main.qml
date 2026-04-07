@@ -9,109 +9,168 @@ import QThread_tuto
 
 /*
 Controls
-    Arrow keys: move the current element up and down
-    Escape: de-selects the current element
-    Delete: deletes the current element
-    Tab: inserts a copy of the current element
-    Space: sets the current element to "Greg Doe"
-    1: opens popup to insert a new entry
-    2: deletes entire model
-    3 : insert row
- */
+    Digit 1: Inserts a row above the current row
+    Digit 2: Removes the current row
+    Digit 3: Moves the current row to the top of the table
+    Digit 4: Modifies the current row
+    Digit 5: Clears the entire table
+    Digit 6: Removes the last column - rows cannot be added back in
+*/
 Window {
-    id: window
+    id: root
 
     width: 640
     height: 480
     visible: true
-    title: qsTr("Contacts ModelView")
+    title: qsTr("Simple Table Model")
 
-    ContactsListModel {
+    function setFullRow(model: AbstractItemModel, firstName: string, lastName: string, age: string, phone: string) {
+        for (var i = 0; i < 4; i++) {
+
+            let index = model.index(contactsView.currentRow, i)
+            if (contactsView.currentRow === -1) {
+                index = model.index(0, i)
+            }
+
+            switch (i) {
+            case 0:
+                model.setData(index, firstName)
+                break
+            case 1:
+                model.setData(index, lastName)
+                break
+            case 2:
+                model.setData(index, age)
+                break
+            case 3:
+                model.setData(index, phone)
+                break
+            }
+        }
+    }
+
+    ContactsTableModel {
         id: contactsModel
     }
 
-    ListView {
-        id: contactsView
+    ListModel {
+        id: contactsHHeaderData
 
-        anchors.fill: parent
-
-        delegate: contactsDelegate
-        model: contactsModel
-        header: contactsHeader
-        footer: contactsFooter
-
-        orientation: ListView.Vertical
-
-        section.delegate: contactsSection
-        section.criteria: ViewSection.FullString
-        section.labelPositioning: ViewSection.InlineLabels
-        section.property: "lastName"
-
-        highlightFollowsCurrentItem: true
-        highlight: contactsHighlight
-        highlightMoveDuration: 1
-        highlightResizeDuration: 1
-        focus: true
-
-        Keys.onSpacePressed: {
-            if (contactsView.currentIndex < 0) {
-                console.log("Must select an element to modify an entry")
-            } else {
-                let index = contactsView.model.index(contactsView.currentIndex,
-                                                     0)
-                contactsView.model.setData(index,
-                                           "Greg, Doe, 100, 123-456-7890")
-            }
+        ListElement {
+            display: qsTr("First Name")
         }
-        Keys.onDigit0Pressed: {
-            if (contactsView.currentIndex < 0) {
-                console.log("Must select an element to modify an entry")
-            } else {
-                let index = contactsView.model.index(contactsView.currentIndex,
-                                                     0)
-                contactsView.model.insertRows(contactsView.currentIndex, 1,
-                                              index.parent)
-            }
+        ListElement {
+            display: qsTr("Last Name")
         }
+        ListElement {
+            display: qsTr("Age")
+        }
+        ListElement {
+            display: qsTr("Phone Number")
+        }
+    }
 
-        Keys.onDeletePressed: {
-            if (contactsView.currentIndex < 0) {
-                console.log("Must select an element to modify an entry")
-            } else {
-                let index = contactsView.model.index(contactsView.currentIndex,
-                                                     0)
-                contactsView.model.removeRows(contactsView.currentIndex, 1,
-                                              index.parent)
-            }
-        }
-        Keys.onUpPressed: {
-            if (contactsView.currentIndex <= 0) {
-                console.log("Out of range")
-            } else {
-                let sourceIndex = contactsView.model.index(
-                    contactsView.currentIndex, 0)
-                let destinationIndex = contactsView.model.index(
-                    contactsView.currentIndex - 1, 0)
-                contactsView.model.moveRows(sourceIndex.parent,
-                                            contactsView.currentIndex, 1,
-                                            destinationIndex.parent,
-                                            contactsView.currentIndex - 1)
-            }
-        }
+    HorizontalHeaderView {
+        id: contactsHHeader
 
-        Keys.onDownPressed: {
-            if (contactsView.currentIndex >= contactsView.model.rowCount(
-                    ) - 1) {
-                console.log("Out of range")
-            } else {
-                let sourceIndex = contactsView.model.index(
-                    contactsView.currentIndex, 0)
-                let destinationIndex = contactsView.model.index(
-                    contactsView.currentIndex + 1, 0)
-                contactsView.model.moveRows(sourceIndex.parent,
-                                            contactsView.currentIndex, 1,
-                                            destinationIndex.parent,
-                                            contactsView.currentIndex + 1)
+        anchors.left: scrollView.left
+        anchors.top: parent.top
+        syncView: contactsView
+        model: contactsHHeaderData
+        delegate: contactsHorizontalDelegate
+        textRole: "display"
+    }
+
+    VerticalHeaderView {
+        id: contactsVHeader
+
+        anchors.left: parent.left
+        anchors.top: scrollView.top
+        syncView: contactsView
+        clip: true
+    }
+
+    ScrollView {
+        id: scrollView
+
+        anchors.left: contactsVHeader.right
+        anchors.top: contactsHHeader.bottom
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        clip: true
+
+        TableView {
+            id: contactsView
+
+            anchors.fill: parent
+            columnSpacing: 1
+            rowSpacing: 1
+            editTriggers: TableView.DoubleTapped
+
+            resizableColumns: true
+            resizableRows: true
+
+            model: contactsModel
+            delegate: contactsDelegate
+
+            selectionModel: ItemSelectionModel {
+                model: contactsView.model
+            }
+
+            Keys.onDigit1Pressed: {
+                if (currentRow >= 0) {
+                    let index = contactsView.model.index(
+                        contactsView.currentRow, 0)
+                    contactsView.model.insertRows(contactsView.currentRow, 1,
+                                                  index.parent)
+                    root.setFullRow(contactsView.model, "Greg", "Doe", "100",
+                                    "123-456-7890")
+                } else if (currentRow === -1) {
+                    let index = contactsView.model.index(
+                        contactsView.currentRow, 0)
+                    contactsView.model.insertRows(0, 1, index.parent)
+                    root.setFullRow(contactsView.model, "Greg", "Doe", "100",
+                                    "123-456-7890")
+                }
+            }
+
+            Keys.onDigit2Pressed: {
+                if (currentRow >= 0) {
+                    let index = contactsView.model.index(
+                        contactsView.currentRow, 0)
+                    contactsView.model.removeRows(contactsView.currentRow, 1,
+                                                  index.parent)
+                }
+            }
+
+            Keys.onDigit3Pressed: {
+                if (currentRow >= 1) {
+                    let index = contactsView.model.index(
+                        contactsView.currentRow, 0)
+                    contactsView.model.moveRows(index.parent,
+                                                contactsView.currentRow, 1,
+                                                index.parent, 0)
+                }
+            }
+
+            Keys.onDigit4Pressed: {
+                if (currentRow >= 0) {
+                    root.setFullRow(contactsView.model, "Sam", "Smith", "50",
+                                    "098-765-4321")
+                }
+            }
+
+            Keys.onDigit5Pressed: {
+                contactsView.model.clearModel()
+            }
+
+            Keys.onDigit6Pressed: {
+                if (currentColumn >= 0) {
+                    let index = contactsView.model.index(
+                        contactsView.currentColumn, 0)
+                    contactsView.model.removeColumns(contactsView.columns - 1,
+                                                     1, index.parent)
+                }
             }
         }
     }
@@ -122,114 +181,39 @@ Window {
         Rectangle {
             id: delegateRect
 
-            required property string firstName
-            required property string lastName
-            required property int age
-            required property string phoneNumber
-            required property int index
-            property ItemView listView: ListView.view
+            required property bool current
+            required property string display
 
-            height: 50
-            width: parent ? parent.width : 0
-            border.color: "black"
+            implicitWidth: 100
+            implicitHeight: 50
+            color: current ? "pink" : "lightgray"
+            border.width: current ? 2 : 0
 
             Text {
-                anchors.left: parent.left
-                anchors.leftMargin: 5
-                text: qsTr("Name: %1 %2 \nAge: %3 \nPhone: %4".arg(
-                               delegateRect.firstName).arg(
-                               delegateRect.lastName).arg(delegateRect.age).arg(
-                               delegateRect.phoneNumber))
-            }
+                id: delegateText
 
-            MouseArea {
+                text: delegateRect.display
+                padding: 12
                 anchors.fill: parent
-                hoverEnabled: true
-
-                onReleased: {
-                    delegateRect.listView.currentIndex = delegateRect.index
-                    delegateRect.color = "white"
-                }
-
-                onPressed: {
-                    delegateRect.color = "gray"
-                }
-
-                onEntered: {
-                    delegateRect.color = "lightgray"
-                }
-
-                onExited: {
-                    delegateRect.color = "white"
-                }
             }
         }
     }
 
     Component {
-        id: contactsHeader
+        id: contactsHorizontalDelegate
 
-        Rectangle {
-            id: headerRect
+        Text {
+            id: delegateText
 
-            height: 35
-            width: parent.width
-            border.color: "black"
-            color: "mistyrose"
-            z: contactsView.z + 2
+            required property string display
 
-            Text {
-                anchors.centerIn: parent
-                text: qsTr("Contacts List")
-                font.pointSize: 18
-            }
-        }
-    }
+            padding: 12
+            text: display
 
-    Component {
-        id: contactsFooter
-
-        Rectangle {
-            id: footerRect
-
-            height: 20
-            width: parent.width
-            border.color: "black"
-            color: "mistyrose"
-        }
-    }
-
-    Component {
-        id: contactsHighlight
-
-        Rectangle {
-            id: highlightRect
-
-            border.color: "black"
-            color: "yellow"
-            opacity: 0.15
-            z: contactsView.z + 2
-        }
-    }
-
-    Component {
-        id: contactsSection
-
-        Rectangle {
-            id: sectionRect
-
-            required property string section
-
-            height: 30
-            width: parent.width
-            border.color: "black"
-            color: "lightblue"
-
-            Text {
-                anchors.centerIn: parent
-                text: qsTr(sectionRect.section + " Family")
-                font.bold: true
-                font.pointSize: 12
+            Rectangle {
+                anchors.fill: parent
+                color: "gray"
+                z: -1
             }
         }
     }

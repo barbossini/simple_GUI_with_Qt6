@@ -16,7 +16,7 @@ qt_add_qml_module(appQThread_tuto
     URI QThread_tuto
     QML_FILES
         Main.qml
-        SOURCES contactslistmodel.h contactslistmodel.cpp
+        SOURCES contactstablemodel.h contactstablemodel.cpp
 )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
