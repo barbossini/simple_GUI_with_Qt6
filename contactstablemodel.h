@@ -11,7 +11,7 @@ class ContactsTableModel : public QAbstractTableModel
 public:
     enum ContactsRoles {
         FirstName = 0,
-        LastName ,
+        LastName,
         Age,
         PhoneNumber
     };
@@ -20,7 +20,13 @@ public:
     int rowCount (const QModelIndex &parent) const;
     int columnCount (const QModelIndex &parent) const;
     QVariant data(const QModelIndex &index , int role) const;
-
+    bool setData(const QModelIndex &index, const QVariant &value, int role);
+    Qt::ItemFlags flags(const QModelIndex &index) const;
+    Q_INVOKABLE bool insertRows(int row, int count, const QModelIndex &parent);
+    Q_INVOKABLE bool moveRows(const QModelIndex &sourceParent, int sourceRow, int count, const QModelIndex &destinationParent, int destinationChild);
+    Q_INVOKABLE bool removeRows(int row, int count, const QModelIndex &parent);
+    Q_INVOKABLE bool removeColumns(int column, int count, const QModelIndex &parent);
+    Q_INVOKABLE bool clearModel();
 private :
     QStringList firstNames;
     QStringList lastNames;

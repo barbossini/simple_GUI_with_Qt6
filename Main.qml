@@ -5,6 +5,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QThread_tuto
+import QtQuick.Controls
+import QtQuick.Layouts
 
 
 /*
@@ -106,18 +108,16 @@ Window {
             columnSpacing: 1
             rowSpacing: 1
             editTriggers: TableView.DoubleTapped
-
             resizableColumns: true
             resizableRows: true
 
             model: contactsModel
             delegate: contactsDelegate
-
             selectionModel: ItemSelectionModel {
                 model: contactsView.model
             }
 
-            Keys.onDigit1Pressed: {
+            Keys.onDigit0Pressed: {
                 if (currentRow >= 0) {
                     let index = contactsView.model.index(
                         contactsView.currentRow, 0)
@@ -134,7 +134,7 @@ Window {
                 }
             }
 
-            Keys.onDigit2Pressed: {
+            Keys.onDeletePressed: {
                 if (currentRow >= 0) {
                     let index = contactsView.model.index(
                         contactsView.currentRow, 0)
@@ -150,6 +150,27 @@ Window {
                     contactsView.model.moveRows(index.parent,
                                                 contactsView.currentRow, 1,
                                                 index.parent, 0)
+                }
+            }
+            Keys.onUpPressed: {
+                if (currentRow > 0) {
+                    let index = contactsView.model.index(
+                        contactsView.currentRow, 0)
+                    contactsView.model.moveRows(index.parent,
+                                                contactsView.currentRow, 1,
+                                                index.parent,
+                                                contactsView.currentRow - 1)
+                }
+            }
+
+            Keys.onDownPressed: {
+                if (currentRow < contactsView.rows - 1) {
+                    let index = contactsView.model.index(
+                        contactsView.currentRow, 0)
+                    contactsView.model.moveRows(index.parent,
+                                                contactsView.currentRow, 1,
+                                                index.parent,
+                                                contactsView.currentRow + 1)
                 }
             }
 
@@ -168,8 +189,8 @@ Window {
                 if (currentColumn >= 0) {
                     let index = contactsView.model.index(
                         contactsView.currentColumn, 0)
-                    contactsView.model.removeColumns(contactsView.columns - 1,
-                                                     1, index.parent)
+                    contactsView.model.removeColumns(contactsView.columns, 1,
+                                                     index.parent)
                 }
             }
         }
@@ -188,7 +209,7 @@ Window {
             implicitHeight: 50
             color: current ? "pink" : "lightgray"
             border.width: current ? 2 : 0
-
+            TableView.editDelegate: contactsEditDelegate
             Text {
                 id: delegateText
 
@@ -214,6 +235,27 @@ Window {
                 anchors.fill: parent
                 color: "gray"
                 z: -1
+            }
+        }
+    }
+
+    Component {
+        id: contactsEditDelegate
+
+        TextField {
+            id: delegateTextField
+
+            required property int column
+            required property int row
+            required property string display
+            anchors.fill: parent
+            text: display
+            horizontalAlignment: TextInput.AlignHCenter
+            verticalAlignment: TextInput.AlignVCenter
+
+            TableView.onCommit: {
+                let index = TableView.view.index(row, column)
+                contactsModel.setData(index, text)
             }
         }
     }
